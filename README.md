@@ -14,6 +14,27 @@ Aplicación de escritorio para comparar tres lecturas de códigos QR y mostrar s
 
 > La comparación es literal: los tres códigos deben contener exactamente el mismo texto.
 
+## Diagrama de flujo
+
+```mermaid
+flowchart TD
+    A([Iniciar aplicación]) --> B[Mostrar ventana y enfocar campo QR 1]
+    B --> C[Escanear QR 1 y presionar Enter]
+    C --> D[Deshabilitar campo 1 y enfocar campo QR 2]
+    D --> E[Escanear QR 2 y presionar Enter]
+    E --> F[Deshabilitar campo 2 y enfocar campo QR 3]
+    F --> G[Escanear QR 3 y presionar Enter]
+    G --> H{¿Los tres códigos son iguales?}
+    H -- Sí --> I[Mostrar resultado correcto en verde]
+    H -- No --> J[Mostrar error en rojo]
+    I --> K[Esperar 5 segundos]
+    J --> K
+    K --> L[Limpiar y habilitar los campos]
+    L --> B
+    B --> M[Presionar SALIR]
+    M --> N([Cerrar aplicación])
+```
+
 ## Requisitos
 
 - Windows para ejecutar la versión empaquetada configurada por el proyecto.
